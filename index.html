@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0d">
+  <title>KEYFLOW — Piano Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Keyflow home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>KEY<span class="brand-accent">FLOW</span><small>PIANO LAB</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Song library</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">♫</span>Practice room</button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span>Progress</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="device-card">
+          <div class="device-top"><span class="status-dot"></span><span>YOUR INSTRUMENT</span></div>
+          <strong>Yamaha PSR-E383</strong>
+          <small>61-key digital keyboard</small>
+          <div class="device-state"><span class="mini-dot"></span> MIDI setup in Stage 3</div>
+        </div>
+        <div class="side-footer"><span class="live-dot"></span> PERSONAL PRACTICE SPACE</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>PIANO LAB</span><b>/</b><strong id="crumbCurrent">DASHBOARD</strong></div>
+        <div class="top-actions">
+          <div class="local-pill"><span class="status-dot"></span> SAVED ON THIS DEVICE</div>
+          <div class="avatar">K</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PRACTICE SPACE</div>
+            <h1>Make the keys<br><span>make sense.</span></h1>
+            <p class="subhead">Small sessions. Real progress. One note at a time.</p>
+          </div>
+          <div class="date-chip"><span class="date-icon">◷</span><span id="todayLabel">YOUR SESSION STARTS HERE</span></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-content">
+            <div class="hero-tag"><span class="pulse"></span> READY WHEN YOU ARE</div>
+            <h2>Pick up where<br>you left off.</h2>
+            <p>Your learning room is taking shape. The falling-note player and live keyboard feedback are coming in the next build stages.</p>
+            <button class="primary-button" data-view="practice">ENTER PRACTICE ROOM <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="art-caption">LISTEN<br>LEARN<br>REPEAT<span>_</span></div>
+          </div>
+          <div class="hero-index">01 <span>/ 05</span></div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">THE BIG PICTURE</div><h2>Your practice snapshot</h2></div>
+          <span class="muted-label">TRACKING STARTS LOCALLY</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>PRACTICE TIME</span><span class="stat-symbol">◷</span></div><strong id="practiceTime">0<span> min</span></strong><small>Total time logged</small><div class="stat-foot"><span class="tiny-bar"><i style="width:8%"></i></span><span>JUST GETTING STARTED</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>SONGS PRACTICED</span><span class="stat-symbol">♫</span></div><strong id="songsPracticed">0</strong><small>Unique songs played</small><div class="stat-foot"><span class="tiny-bar blue"><i style="width:8%"></i></span><span>YOUR REPERTOIRE</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>PLAYING ACCURACY</span><span class="stat-symbol">◎</span></div><strong id="accuracy">—<span>%</span></strong><small>Correct notes over time</small><div class="stat-foot"><span class="tiny-bar"><i style="width:0%"></i></span><span>AWAITING FIRST SESSION</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>DAY STREAK</span><span class="stat-symbol">✳</span></div><strong id="streak">0<span> days</span></strong><small>Consecutive practice days</small><div class="stat-foot"><span class="tiny-bar blue"><i style="width:8%"></i></span><span>BUILD THE HABIT</span></div></article>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><div class="eyebrow">BACK TO THE MUSIC</div><h2>Recently played</h2></div><button class="text-button" data-view="library">VIEW LIBRARY ↗</button></div>
+            <div id="recentList" class="recent-list"></div>
+          </section>
+          <section class="panel next-panel">
+            <div class="eyebrow">YOUR NEXT MILESTONE</div>
+            <h2>Get connected.</h2>
+            <p>When MIDI support arrives, your Yamaha will talk directly to the app. We'll detect the notes you play and give you real-time feedback.</p>
+            <div class="milestone"><span class="milestone-icon">⌁</span><div><strong>Yamaha PSR-E383</strong><small>61 keys · USB MIDI</small></div><span class="milestone-status">STAGE 3</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> BUILD YOUR REPERTOIRE</div><h1>Song <span>library.</span></h1><p class="subhead">Your next favorite song is one practice session away.</p></div>
+        <div class="library-toolbar">
+          <label class="search-box"><span>⌕</span><input id="songSearch" type="search" placeholder="Search your library..." autocomplete="off"></label>
+          <div class="filter-group" id="difficultyFilters">
+            <button class="filter-chip selected" data-filter="all">ALL</button><button class="filter-chip" data-filter="Beginner">BEGINNER</button><button class="filter-chip" data-filter="Intermediate">INTERMEDIATE</button>
+          </div>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+        <div class="import-callout"><div class="import-icon">＋</div><div><strong>Your songs, your way.</strong><p>MIDI file importing is planned for Stage 4. You'll be able to bring in songs you own as .mid or .midi files.</p></div><span class="stage-label">COMING IN STAGE 4</span></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> THE PRACTICE ROOM</div><h1>Time to <span>play.</span></h1><p class="subhead">A focused space for learning, slowing down, and getting better.</p></div>
+        <section class="midi-console panel">
+          <div class="midi-console-head">
+            <div><div class="eyebrow">LIVE HARDWARE TEST</div><h2>Your Yamaha, <span>connected.</span></h2><p>Connect the MIDI input, then press keys on your PSR-E383. KEYFLOW will show every note it receives.</p></div>
+            <span class="midi-status" id="midiStatus"><i></i> NOT CONNECTED</span>
+          </div>
+          <div class="midi-controls"><button class="primary-button" id="connectMidi">CONNECT MIDI INPUT <span>↗</span></button><span class="midi-device" id="midiDevice">Waiting for MIDI permission.</span></div>
+          <div class="midi-readout-grid">
+            <div class="midi-readout"><small>LAST NOTE</small><strong id="lastMidiNote">—</strong><span id="lastMidiDetail">Play a key after connecting</span></div>
+            <div class="midi-readout"><small>NOTES RECEIVED</small><strong id="midiNoteCount">0</strong><span>Note-on messages this session</span></div>
+            <div class="midi-readout"><small>INPUT DEVICE</small><strong id="midiInputName">—</strong><span id="midiInputState">No input selected</span></div>
+          </div>
+          <div class="keyboard-heading"><div><div class="eyebrow">61-KEY RANGE</div><strong>Live keyboard</strong></div><span>Press a physical key to light it up</span></div>
+          <div class="live-keyboard-wrap"><div class="live-keyboard" id="liveKeyboard" aria-label="61-key MIDI keyboard"></div></div>
+          <div class="midi-log-heading"><strong>Recent MIDI activity</strong><button class="text-button" id="clearMidiLog">CLEAR</button></div>
+          <div class="midi-log" id="midiLog"><div class="midi-log-empty">No notes received yet. Connect your keyboard and play something.</div></div>
+        </section>
+        <div class="feature-row"><div class="feature"><span>01</span><strong>Live note detection</strong><small>Read notes from your Yamaha.</small></div><div class="feature"><span>02</span><strong>61-key feedback</strong><small>See the key you're pressing.</small></div><div class="feature"><span>03</span><strong>Next: falling notes</strong><small>Build the song-learning player.</small></div></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span> THE LONG GAME</div><h1>Progress <span>report.</span></h1><p class="subhead">Every practice session adds up. Your history stays on this device.</p></div>
+        <div class="progress-summary stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>TOTAL PRACTICE</span><span class="stat-symbol">◷</span></div><strong id="progressMinutes">0<span> min</span></strong><small>All-time practice time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>SESSIONS</span><span class="stat-symbol">▤</span></div><strong id="sessionCount">0</strong><small>Completed sessions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>NOTES CORRECT</span><span class="stat-symbol">✓</span></div><strong id="correctNotes">0</strong><small>Correctly played notes</small></article>
+        </div>
+        <section class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR TIMELINE</div><h2>Practice history</h2></div><span class="stage-label">STAGE 5 TRACKING</span></div><div id="historyContent" class="empty-state"><span class="empty-glyph">⌁</span><strong>Your story starts with the first session.</strong><p>Detailed accuracy charts, session history, and personal bests will appear as practice tracking is built.</p></div></section>
+        <p class="privacy-note"><span>◆</span> Your Stage 1 app stores its settings and demo data in this browser's local storage. It does not send your practice information to a server.</p>
+      </section>
+
+      <footer class="app-footer"><span>KEYFLOW <b>PIANO LAB</b></span><span>BUILT FOR THE LOVE OF PLAYING <i>✳</i></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
